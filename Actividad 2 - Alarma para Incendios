@@ -1,0 +1,44 @@
+// Actividad 2 - Alarma para Incendios
+
+// 1. Declaración de variables 
+int pinGas = A0;       // Cable naranja en el pin analógico A0
+int ledVerde = 2;      // Cable verde en el pin digital 2
+int ledRojo = 3;       // Cable azul en el pin digital 3
+int pinPiezo = 4;      // Cable amarillo en el pin digital 4
+int valorGas = 0;      // Variable para almacenar las lecturas del sensor
+
+void setup() {
+  Serial.begin(9600);         // Inicializa el monitor serie para ver los datos en pantalla
+  pinMode(pinGas, INPUT);     // El sensor de gas se configura como entrada
+  pinMode(pinPiezo, OUTPUT);  // La bocina (piezo) se configura como salida
+  pinMode(ledVerde, OUTPUT);  // El LED verde se configura como salida
+  pinMode(ledRojo, OUTPUT);   // El LED rojo se configura como salida
+}
+
+void loop() {
+  // Leer el valor analógico del sensor de gas
+  valorGas = analogRead(pinGas);
+  
+  // Mostrar la lectura actual en el Monitor Serie
+  Serial.println(valorGas);   
+  
+    // Condición lógica, según el valor del monitor del gas 
+  if (valorGas >= 155) {         // valor de la detección de humo en el monitor
+    tone(pinPiezo, 500);          // Mantiene el sonido de la alarma
+    digitalWrite(ledVerde, LOW);  // El LED verde se apaga cuando supera mayor o igual a 155
+
+    
+    // Parpadeo del LED Rojo ---
+    digitalWrite(ledRojo, HIGH);  // Enciende el LED rojo
+    delay(200);                   // Mantiene encendido 200 milisegundos
+    digitalWrite(ledRojo, LOW);   // Apaga el LED rojo
+    delay(200);                   // Mantiene apagado 200 milisegundos
+  } 
+  else {
+  // --- Led verde indicando que el espacio esta seguro 
+    noTone(pinPiezo);             // Apaga el sonido de la bocina por completo
+    digitalWrite(ledRojo, LOW);   // Asegura que el LED rojo permanezca apagado
+    digitalWrite(ledVerde, HIGH); // Enciende el LED verde fijo (Zona segura)
+    delay(10);                    // Pausa para estabilizar el simulador
+  }
+}
